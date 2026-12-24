@@ -2,72 +2,287 @@
 
 @theme {
   --font-sans: "Inter", sans-serif;
-  --color-card: #f5f5f5;
-  --color-card-hover: #ebebeb;
+  --color-ink: #111111;
+  --color-soft: #666666;
+  --color-line: #e5e5e5;
   --color-surface: #ffffff;
+  --color-sun: #ffa81c;
+  --color-coral: #c9432b;
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  html {
+    scrollbar-color: #c4c4c4 transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    font-weight: 600;
+  }
+
+  section {
+    margin-top: 4rem;
+  }
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--color-surface);
-  font-family: var(--font-sans);
-  color: #111;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  .column {
+    max-width: 58rem;
+    margin-inline: auto;
+    padding: 1rem;
+  }
+
+  .muted { color: var(--color-soft); }
+  .small { font-size: 0.8125rem; }
+
+  /* Opening shot */
+  .hero {
+    overflow: hidden;
+    aspect-ratio: 21 / 9;
+    border-radius: 1.5rem;
+    background: #4a2c50;
+  }
+
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+    animation: settle 3.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  header {
+    text-align: center;
+  }
+
+  .avatar {
+    position: relative;
+    width: 7rem;
+    height: 7rem;
+    margin: -3.5rem auto 1.25rem;
+    border: 5px solid var(--color-surface);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .bio {
+    max-width: 33rem;
+    margin: 1rem auto 3.5rem;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #555;
+  }
+
+  /* Bento */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+  }
+
+  .wide,
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  .card:has(> .card-top) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-link {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .card-link:hover {
+    background: #fffaf7;
+    border-color: #f0c9bd;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .icon + .card-meta {
+    margin-left: auto;
+  }
+
+  .icon,
+  .arrow {
+    flex: none;
+  }
+
+  /* One colour for every icon, taken from the hero's horizon */
+  .icon,
+  .first {
+    color: var(--color-coral);
+  }
+
+  .first {
+    font-weight: 600;
+  }
+
+  .arrow {
+    color: #a3a3a3;
+    transition: color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-link:hover .arrow {
+    color: var(--color-coral);
+    transform: translate(2px, -2px);
+  }
+
+  .card-title {
+    font-weight: 600;
+  }
+
+  .rows {
+    margin-top: 0.75rem;
+  }
+
+  .rows li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.375rem;
+  }
+
+  .rows li > .small {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .aside {
+    margin-left: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+
+  .skills ul {
+    margin-top: 0.5rem;
+    line-height: 1.85;
+  }
+
+  .credly {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .credly .arrow {
+    margin-left: auto;
+  }
+
+  footer {
+    margin-block: 5rem 4rem;
+    color: var(--color-soft);
+    text-align: center;
+  }
+
+  blockquote {
+    max-width: 30rem;
+    margin: 0 auto 0.5rem;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .wide {
+      grid-column: span 2;
+    }
+
+    .skills {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 48rem) {
+    /* The whole picture, uncropped */
+    .hero {
+      aspect-ratio: 16 / 9;
+      border-radius: 1.25rem;
+    }
+
+    .avatar {
+      width: 5.5rem;
+      height: 5.5rem;
+      margin-top: -2.25rem;
+      border-width: 4px;
+    }
+  }
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
 }
 
-.bento-card {
-  display: block;
-  background: transparent;
-  border-radius: 1.25rem;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  position: relative;
-}
-
-.bento-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-}
-
-.section-divider {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.5rem 0;
-}
-
-.section-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.1);
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.2);
+@media (prefers-reduced-motion: reduce) {
+  .hero img { animation: none; }
+  .card-link,
+  .arrow { transition: none; }
 }
